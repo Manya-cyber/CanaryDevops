@@ -1,0 +1,75 @@
+
+{
+  "info": {
+    "name": "Student Feedback API",
+    "description": "API testing collection for Student Feedback Management System",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "https://YOUR-API-ID.execute-api.ap-south-1.amazonaws.com/Prod"
+    },
+    {
+      "key": "feedbackId",
+      "value": "REPLACE-WITH-FEEDBACK-ID"
+    }
+  ],
+  "item": [
+    {
+      "name": "Create Feedback",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"studentName\": \"Nandani\",\n  \"subject\": \"AWS\",\n  \"message\": \"Good teaching experience\",\n  \"rating\": 5\n}"
+        },
+        "url": "{{baseUrl}}/feedback"
+      }
+    },
+    {
+      "name": "Get All Feedback",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/feedback"
+      }
+    },
+    {
+      "name": "Get One Feedback",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/feedback/{{feedbackId}}"
+      }
+    },
+    {
+      "name": "Update Feedback",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"studentName\": \"Nandani\",\n  \"subject\": \"AWS\",\n  \"message\": \"Updated feedback\",\n  \"rating\": 4\n}"
+        },
+        "url": "{{baseUrl}}/feedback/{{feedbackId}}"
+      }
+    },
+    {
+      "name": "Delete Feedback",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/feedback/{{feedbackId}}"
+      }
+    }
+  ]
+}
