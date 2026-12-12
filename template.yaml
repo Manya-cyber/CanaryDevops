@@ -1,0 +1,120 @@
+
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+
+Description: CanaryDevops - Student Feedback Management System
+
+Globals:
+  Function:
+    Runtime: python3.12
+    Timeout: 10
+    MemorySize: 256
+
+Resources:
+
+  # 1. DynamoDB Table
+  FeedbackTable:
+    Type: AWS::DynamoDB::Table
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Properties:
+      TableName: StudentFeedback
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - AttributeName: feedbackId
+          AttributeType: S
+      KeySchema:
+        - AttributeName: feedbackId
+          KeyType: HASH
+      SSESpecification:
+        SSEEnabled: true
+
+  # 2. API Gateway REST API
+  FeedbackApi:
+    Type: AWS::Serverless::Api
+    Properties:
+      Name: StudentFeedbackAPI
+      StageName: Prod
+      EndpointConfiguration:
+        Type: REGIONAL
+      Cors:
+        AllowOrigin: "'*'"
+        AllowMethods: "'GET,POST,PUT,DELETE,OPTIONS'"
+        AllowHeaders: "'Content-Type'"
+
+  # 3. Lambda Function
+  FeedbackFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: StudentFeedbackFunction
+      CodeUri: backend/
+      Handler: app.lambda_handler
+
+      # Prepare Lambda version and alias for canary deployment
+      AutoPublishAlias: live
+      AutoPublishAliasAllProperties: true
+
+      Environment:
+        Variables:
+          TABLE_NAME: !Ref FeedbackTable
+          APP_VERSION: v1
+
+      # Lambda permissions for DynamoDB CRUD operations
+      Policies:
+        - DynamoDBCrudPolicy:
+            TableName: !Ref FeedbackTable
+
+      # API Gateway routes
+      Events:
+        CreateFeedback:
+          Type: Api
+          Properties:
+            RestApiId: !Ref FeedbackApi
+            Path: /feedback
+            Method: POST
+
+        GetAllFeedback:
+          Type: Api
+          Properties:
+            RestApiId: !Ref FeedbackApi
+            Path: /feedback
+            Method: GET
+
+        GetOneFeedback:
+          Type: Api
+          Properties:
+            RestApiId: !Ref FeedbackApi
+            Path: /feedback/{feedbackId}
+            Method: GET
+
+        UpdateFeedback:
+          Type: Api
+          Properties:
+            RestApiId: !Ref FeedbackApi
+            Path: /feedback/{feedbackId}
+            Method: PUT
+
+        DeleteFeedback:
+          Type: Api
+          Properties:
+            RestApiId: !Ref FeedbackApi
+            Path: /feedback/{feedbackId}
+            Method: DELETE
+
+Outputs:
+
+  FeedbackApiUrl:
+    Description: Student Feedback API URL
+    Value: !Sub "https://${FeedbackApi}.execute-api.${AWS::Region}.amazonaws.com/Prod"
+
+  FeedbackTableName:
+    Description: DynamoDB table name
+    Value: !Ref FeedbackTable
+
+  FeedbackFunctionName:
+    Description: Lambda function name
+    Value: !Ref FeedbackFunction
+
+  FeedbackFunctionAlias:
+    Description: Lambda live alias for canary deployment integration
+    Value: !Sub "${FeedbackFunction.Arn}:live"

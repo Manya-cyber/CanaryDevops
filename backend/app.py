@@ -3,6 +3,15 @@ from datetime import datetime, timezone
 import json
 import os
 import boto3
+from decimal import Decimal
+
+def decimal_default(obj):
+    if isinstance(obj, Decimal):
+        if obj % 1 == 0:
+            return int(obj)
+        return float(obj)
+
+    raise TypeError(f"Object of type {type(obj).__name__} is not JSON serializable")
 
 def response(status_code, data):
     return {
@@ -13,7 +22,7 @@ def response(status_code, data):
             "Access-Control-Allow-Headers": "Content-Type",
             "Access-Control-Allow-Methods": "GET,POST,PUT,DELETE,OPTIONS"
         },
-        "body": json.dumps(data)
+        "body": json.dumps(data,default=decimal_default)
     }
 
 def get_table():
