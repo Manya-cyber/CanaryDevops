@@ -212,9 +212,13 @@ def delete_feedback(feedback_id):
 
 
 def lambda_handler(event, context):
+    raise Exception("Testing Canary Rollback!") 
+    
     version = os.environ.get("APP_VERSION", "v1")
-
+    
     method = event.get("httpMethod")
+    
+    # ... rest of your code ...
 
     if not method:
         method = (
