@@ -6,8 +6,6 @@ phases:
       python: 3.9
   build:
     commands:
-      - echo "Entering backend directory..."
-      - cd backend
       - echo "Building SAM application..."
       - sam build
   post_build:
