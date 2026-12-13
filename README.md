@@ -69,7 +69,7 @@ graph TD
     CFN --> CD[AWS CodeDeploy Canary Release]
     CD --> Live((Lambda Live Alias))
 ```
-<img src="pipeline/rollback.png" width="400" alt="Rollback"/> 
+<img src="evidence/pipeline.png" width="400" alt="Rollback"/> 
 
 ### Build & Deployment Configuration
 
@@ -126,7 +126,7 @@ The SAM template uses the `Canary10Percent5Minutes` deployment preference, tying
 
 Instead of directing all production traffic to a newly published Lambda version immediately, CodeDeploy gradually shifts traffic.
 
-<img src="success/rollback.png" width="400" alt="Rollback"/> 
+<img src="evidence/success.png" width="400" alt="Rollback"/> 
 
 
 ### How the `Canary10Percent5Minutes` strategy works:
