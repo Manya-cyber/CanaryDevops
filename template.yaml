@@ -50,10 +50,15 @@ Resources:
       CodeUri: backend/
       Handler: app.lambda_handler
 
-      # Prepare Lambda version and alias for canary deployment
+      # Canary deployment configuration
       AutoPublishAlias: live
       AutoPublishAliasAllProperties: true
+      DeploymentPreference:
+        Type: Canary10Percent5Minutes
+        Alarms:
+          - !Ref CanaryAlarm
 
+      # Environment variables
       Environment:
         Variables:
           TABLE_NAME: !Ref FeedbackTable
@@ -101,6 +106,22 @@ Resources:
             Path: /feedback/{feedbackId}
             Method: DELETE
 
+  # 4. CloudWatch Alarm for automatic rollback
+  CanaryAlarm:
+    Type: AWS::CloudWatch::Alarm
+    Properties:
+      AlarmDescription: Rollback if Lambda function errors out during canary deployment
+      Namespace: AWS/Lambda
+      MetricName: Errors
+      Dimensions:
+        - Name: FunctionName
+          Value: !Ref FeedbackFunction
+      Statistic: Sum
+      Period: 60
+      EvaluationPeriods: 1
+      Threshold: 1
+      ComparisonOperator: GreaterThanOrEqualToThreshold
+
 Outputs:
 
   FeedbackApiUrl:
@@ -108,11 +129,11 @@ Outputs:
     Value: !Sub "https://${FeedbackApi}.execute-api.${AWS::Region}.amazonaws.com/Prod"
 
   FeedbackTableName:
-    Description: DynamoDB table name
+    Description: Student Feedback DynamoDB table name
     Value: !Ref FeedbackTable
 
   FeedbackFunctionName:
-    Description: Lambda function name
+    Description: Student Feedback Lambda function name
     Value: !Ref FeedbackFunction
 
   FeedbackFunctionAlias:
