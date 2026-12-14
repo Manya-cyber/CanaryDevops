@@ -125,6 +125,7 @@ The SAM template uses the `Canary10Percent5Minutes` deployment preference, tying
 
 
 Instead of directing all production traffic to a newly published Lambda version immediately, CodeDeploy gradually shifts traffic.
+<img src="evidence/canary.png" width="400" alt="Rollback"/> 
 
 <img src="evidence/success.png" width="400" alt="Rollback"/> 
 
@@ -233,7 +234,7 @@ To avoid unnecessary AWS charges after the demonstration, the entire infrastruct
 sam delete --stack-name canarydevops-student-feedback
 ```
 
-> **Note:** CloudFormation `DELETE_COMPLETE` screenshot is stored in the `/evidence` folder as proof of cleanup (Criterion 7).
+
 
 ---
 
