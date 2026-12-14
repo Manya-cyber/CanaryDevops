@@ -50,7 +50,7 @@ graph LR
     Lambda -->|CRUD Operations| DynamoDB[(Amazon DynamoDB)]
 ```
 
-![System Architecture](docs/architecture.png)
+![System Architecture](evidence/arch.jpg)
 
 > **Note:** Ensure the architecture diagram is placed in the `docs/` directory as `architecture.png`.
 
