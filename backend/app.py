@@ -212,7 +212,7 @@ def delete_feedback(feedback_id):
 
 
 def lambda_handler(event, context):
-   # raise Exception("Testing Canary Rollback!") 
+   raise Exception("Testing Canary Rollback!") 
     
     version = os.environ.get("APP_VERSION", "v1")
     
