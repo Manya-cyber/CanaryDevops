@@ -125,7 +125,11 @@ The SAM template uses the `Canary10Percent5Minutes` deployment preference, tying
 
 
 Instead of directing all production traffic to a newly published Lambda version immediately, CodeDeploy gradually shifts traffic.
+
+
 <img src="evidence/canary.png" width="400" alt="Rollback"/> 
+
+
 
 <img src="evidence/success.png" width="400" alt="Rollback"/> 
 
